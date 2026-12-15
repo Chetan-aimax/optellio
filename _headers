@@ -1,0 +1,8 @@
+/*
+  Keep the HTML shell fresh so phones do not keep an older login bundle after
+  a deployment. Hashed JS/CSS assets remain cacheable.
+  */
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

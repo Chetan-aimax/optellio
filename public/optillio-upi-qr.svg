@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="Configure OPTILLIO UPI QR">
+  <rect width="360" height="360" rx="20" fill="#fff"/>
+  <rect x="12" y="12" width="336" height="336" rx="16" fill="none" stroke="#1e3a8a" stroke-width="6"/>
+  <text x="180" y="150" text-anchor="middle" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="30" font-weight="800">OPTILLIO</text>
+  <text x="180" y="195" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="18">Add your UPI QR URL</text>
+  <text x="180" y="223" text-anchor="middle" fill="#334155" font-family="Arial, sans-serif" font-size="18">in .env.local</text>
+</svg>

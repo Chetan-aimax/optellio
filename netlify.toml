@@ -1,0 +1,10 @@
+
+[build]
+  # Linux-compatible command to bundle the TSX into JS on deploy
+  command = "npx esbuild index.tsx --bundle --minify --sourcemap --outdir=dist --loader:.tsx=tsx --loader:.ts=ts && cp index.html manifest.json metadata.json dist/ && cp -r services components utils dist/ && if [ -d public ]; then cp -r public/* dist/; fi"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

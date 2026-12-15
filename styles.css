@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Long sales histories remain quick to scroll on phones and tablets. Browsers
+   that support this skip layout/paint work for order rows outside the viewport. */
+.optillio-order-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 168px;
+}
+
+/* Customer cards can form a large scrollable grid. Supporting browsers defer
+   paint/layout for off-screen cards while retaining the same visual layout. */
+.optillio-customer-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 250px;
+}

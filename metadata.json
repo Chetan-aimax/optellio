@@ -1,0 +1,7 @@
+{
+  "name": "OPTILLIO",
+  "description": "An internal, multi-store-ready optical store management system powered by React.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
