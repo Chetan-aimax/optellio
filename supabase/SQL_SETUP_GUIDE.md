@@ -2,6 +2,17 @@
 
 Use a **new, empty Supabase project**. This clone deliberately does not share the former app's database, credentials, Google Drive folder, payment configuration, or UPI QR.
 
+## One-paste setup (recommended)
+
+In the Supabase SQL Editor, paste and run the complete contents of
+`OPTILLIO_COMPLETE_SETUP.sql`. It contains `supabase_schema.sql` followed by
+every migration below in the required order. It is intended only for a fresh
+project: the base schema drops existing OPTILLIO tables.
+
+Do not also run the individual files after the complete setup script.
+
+## Individual files
+
 In the Supabase SQL Editor, run the following files in this exact order. Copy the complete contents of one file, run it successfully, and then continue to the next one.
 
 1. `../supabase_schema.sql`
