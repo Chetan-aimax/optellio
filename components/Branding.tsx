@@ -21,14 +21,8 @@ const Branding: React.FC<BrandingProps> = ({ size = 'md', showSubtitle = true })
 
   return (
     <div className="flex flex-col items-center text-center">
-      <div className={`${iconSize[size]} mb-4`}>
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-xl">
-          <circle cx="50" cy="50" r="50" fill="#1e3a8a"/>
-          <circle cx="34" cy="40" r="11" stroke="white" strokeWidth="5"/>
-          <circle cx="66" cy="40" r="11" stroke="white" strokeWidth="5"/>
-          <path d="M45 40C48 38 52 38 55 40" stroke="white" strokeWidth="5" strokeLinecap="round"/>
-          <text x="50" y="78" textAnchor="middle" fill="white" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="15" fontStyle="italic">OPTILLIO</text>
-        </svg>
+      <div className={`${size === 'sm' ? 'w-40' : size === 'md' ? 'w-64' : 'w-80'} mb-4`}>
+        <img src="/optillio-logo.svg" alt="OPTILLIO" className="block w-full h-auto" />
       </div>
       {showSubtitle && (
         <p className={`${subtitleSize[size]} font-black text-slate-500 uppercase tracking-[0.3em] italic opacity-60`}>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">OPTILLIO</title>
+  <desc id="desc">OPTILLIO vision that empowers wordmark</desc>
+  <rect width="900" height="300" rx="28" fill="#111111"/>
+  <g fill="#f5f5f5" stroke="#f5f5f5">
+    <circle cx="115" cy="112" r="54" fill="none" stroke-width="12"/>
+    <path d="M67 121c25-44 89-44 105 0-17-17-37-24-53-24-19 0-36 8-52 24z" fill="none" stroke-width="9"/>
+    <circle cx="116" cy="112" r="13" fill="#111111" stroke-width="7"/>
+  </g>
+  <text x="195" y="145" fill="#f5f5f5" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="300" letter-spacing="-4">ptillio</text>
+  <text x="450" y="205" text-anchor="middle" fill="#bdbdbd" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="7">SEE MORE. SEE CLEARLY. SEE BEYOND.</text>
+  <path d="M190 202h34M676 202h34" stroke="#bdbdbd" stroke-width="2"/>
+  <text x="450" y="247" text-anchor="middle" fill="#777" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="7">VISION THAT EMPOWERS.</text>
+</svg>
