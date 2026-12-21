@@ -178,13 +178,11 @@ export const ReceiptTemplate: React.FC<ReceiptProps> = ({
           gap: mobile ? '8px' : '15px',
           alignItems: 'flex-start',
         }}>
-          {/* Responsive monochrome OPTILLIO logo */}
+          {/* Brand mark sized to match the OPTILLIO wordmark in the header. */}
           <div
             style={{
-              width: mobile ? 38 : 52,
-              height: mobile ? 38 : 52,
-              borderRadius: 10,
-              background: 'transparent',
+              width: mobile ? 42 : 54,
+              height: mobile ? 42 : 54,
               flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
@@ -192,13 +190,20 @@ export const ReceiptTemplate: React.FC<ReceiptProps> = ({
               marginTop: 2,
             }}
           >
-            <img src="/optillio-logo.svg" alt="OPTILLIO logo" style={{ width: mobile ? 82 : 132, height: mobile ? 30 : 44, objectFit: 'contain' }} />
+            <svg viewBox="0 0 100 100" role="img" aria-label="OPTILLIO eye logo" style={{ width: '100%', height: '100%', display: 'block' }}>
+              <circle cx="50" cy="50" r="48" fill="#fff" />
+              <g fill="none" stroke={royalBlue} strokeWidth="7" strokeLinecap="round">
+                <ellipse cx="32" cy="49" rx="17" ry="15" />
+                <ellipse cx="68" cy="49" rx="17" ry="15" />
+                <path d="M48 45c1-2 3-3 4-3s3 1 4 3" />
+              </g>
+            </svg>
           </div>
 
           <div>
             <div style={{
-              fontSize: mobile ? 18 : 26, fontWeight: 900, fontStyle: 'italic',
-              color: '#fff', letterSpacing: 0.3, lineHeight: 1.1,
+              fontSize: mobile ? 21 : 32, fontWeight: 900, fontStyle: 'italic',
+              color: '#fff', letterSpacing: 0.4, lineHeight: 1.05,
             }}>
               {storeName || 'OPTILLIO'}
             </div>
