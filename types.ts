@@ -51,6 +51,8 @@ export interface InventoryItem {
   barcodeValue: string;
   costPrice: number;
   sellingPrice: number;
+  /** Extra supplier/barcode report columns retained verbatim for item detail. */
+  reportDetails?: Record<string, string | number | boolean | null>;
   storeId: string;
   status: InventoryStatus;
   createdAt: string;

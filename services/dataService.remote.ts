@@ -510,6 +510,7 @@ export async function getInventoryLive(storeId: string): Promise<InventoryItem[]
       id: i.id, skuCode: i.skucode, productName: i.productname, brand: i.brand,
       modelNo: i.modelno, colourCode: i.colourcode, category: i.category,
       barcodeValue: i.barcodevalue, costPrice: Number(i.costprice), sellingPrice: Number(i.sellingprice),
+      reportDetails: i.reportdetails && typeof i.reportdetails === 'object' ? i.reportdetails : {},
       storeId: i.storeid, status: i.status, createdAt: i.createdat, updatedAt: i.updatedat,
       barcodePrintedAt: i.barcodeprintedat || '', createdBy: i.createdby
     }));
@@ -524,8 +525,9 @@ export async function addInventoryItem(storeId: string, data: any, creatorId: st
     skucode: `SKU-${Math.random().toString(36).substring(7).toUpperCase()}`,
     productname: data.productName, brand: data.brand, modelno: data.modelNo,
     colourcode: data.colourCode, category: data.category,
-    barcodevalue: `OPTILLIO-${Math.random().toString(36).substring(7).toUpperCase()}`,
+    barcodevalue: data.barcodeValue || `OPTILLIO-${Math.random().toString(36).substring(7).toUpperCase()}`,
     costprice: data.costPrice, sellingprice: data.sellingPrice,
+    ...(data.reportDetails ? { reportdetails: data.reportDetails } : {}),
     storeid: storeId, status: 'AVAILABLE', createdat: new Date().toISOString(), createdby: creatorId
   };
   const { error } = await supabase.from("inventory").insert([newItem]);
@@ -547,9 +549,10 @@ export async function addInventoryItems(storeId: string, entries: any[], creator
     modelno: data.modelNo || '',
     colourcode: data.colourCode || '',
     category: data.category,
-    barcodevalue: `OPTILLIO-${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
+    barcodevalue: data.barcodeValue || `OPTILLIO-${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
     costprice: Number(data.costPrice) || 0,
     sellingprice: Number(data.sellingPrice) || 0,
+    ...(data.reportDetails ? { reportdetails: data.reportDetails } : {}),
     storeid: storeId,
     status: 'AVAILABLE',
     createdat: createdAt,
@@ -568,6 +571,7 @@ export async function addInventoryItems(storeId: string, entries: any[], creator
     barcodeValue: row.barcodevalue,
     costPrice: row.costprice,
     sellingPrice: row.sellingprice,
+    reportDetails: row.reportdetails || {},
     storeId: row.storeid,
     status: row.status as InventoryItem['status'],
     createdAt: row.createdat,
@@ -584,6 +588,7 @@ export async function updateInventoryItem(id: string, data: any): Promise<{ succ
     category: data.category,
     costprice: data.costPrice,
     sellingprice: data.sellingPrice,
+    ...(data.reportDetails ? { reportdetails: data.reportDetails } : {}),
     updatedat: new Date().toISOString()
   }).eq("id", id);
   if (error) return { success: false, message: error.message };
@@ -615,6 +620,7 @@ export async function markBarcodeLabelsPrinted(ids: string[]): Promise<Inventory
     id: item.id, skuCode: item.skucode, productName: item.productname, brand: item.brand,
     modelNo: item.modelno, colourCode: item.colourcode, category: item.category,
     barcodeValue: item.barcodevalue, costPrice: Number(item.costprice), sellingPrice: Number(item.sellingprice),
+    reportDetails: item.reportdetails && typeof item.reportdetails === 'object' ? item.reportdetails : {},
     storeId: item.storeid, status: item.status, createdAt: item.createdat, updatedAt: item.updatedat,
     barcodePrintedAt: item.barcodeprintedat || printedAt, createdBy: item.createdby,
   }));

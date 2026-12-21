@@ -277,18 +277,20 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({ user, setBackA
       const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[firstSheet], { defval: '' })
         .filter(row => Object.values(row).some(value => String(value ?? '').trim() !== ''));
       if (!rows.length) throw new Error('The worksheet does not contain any inventory rows.');
-      if (rows.length > 500) throw new Error('Import up to 500 rows at a time. Split larger files into smaller batches.');
+      if (rows.length > 5000) throw new Error('Import up to 5,000 rows at a time. Split larger files into smaller batches.');
 
       const errors: string[] = [];
       const entries = rows.map((row, index) => {
-        const productName = String(readImportCell(row, ['productname', 'product', 'name']) || '').trim();
-        const brand = String(readImportCell(row, ['brand']) || '').trim();
-        const modelNo = String(readImportCell(row, ['modelno', 'modelnumber', 'model']) || '').trim();
+        const reportDetails = Object.fromEntries(Object.entries(row).map(([key, value]) => [key, value === '' ? null : value as string | number | boolean]));
+        const productName = String(readImportCell(row, ['productname', 'product', 'name', 'description']) || '').trim();
+        const brand = String(readImportCell(row, ['brand', 'company']) || '').trim();
+        const modelNo = String(readImportCell(row, ['modelno', 'modelnumber', 'model', 'productcode']) || '').trim();
         const colourCode = String(readImportCell(row, ['colourcode', 'colorcode', 'colour', 'color']) || '').trim();
-        const categoryValue = readImportCell(row, ['category', 'type']);
+        const categoryValue = readImportCell(row, ['category', 'producttype']);
         const category = normalizeImportCategory(categoryValue);
-        const costPrice = importAmount(readImportCell(row, ['costprice', 'cost', 'purchasecost']));
-        const sellingPrice = importAmount(readImportCell(row, ['mrp', 'sellingprice', 'price']));
+        const costPrice = importAmount(readImportCell(row, ['costprice', 'cost', 'purchasecost', 'purchaseprice']));
+        const sellingPrice = importAmount(readImportCell(row, ['mrp', 'sellingprice', 'price', 'retailprice']));
+        const rawBarcode = String(readImportCell(row, ['barcode', 'barcodevalue']) || '').trim().replace(/^'/, '');
         const rowNumber = index + 2;
 
         if (!productName) errors.push(`Row ${rowNumber}: Product Name is required.`);
@@ -297,7 +299,7 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({ user, setBackA
         if (sellingPrice <= 0) errors.push(`Row ${rowNumber}: MRP must be greater than zero.`);
         if (costPrice < 0) errors.push(`Row ${rowNumber}: Cost Price cannot be negative.`);
 
-        return { productName, brand, modelNo, colourCode, category: category || 'Frame', costPrice, sellingPrice };
+        return { productName, brand, modelNo, colourCode, category: category || 'Frame', costPrice, sellingPrice, barcodeValue: rawBarcode, reportDetails };
       });
 
       if (errors.length) {
@@ -505,6 +507,19 @@ export const InventoryModule: React.FC<InventoryModuleProps> = ({ user, setBackA
               <div className="border border-slate-200 p-2 bg-white shadow-xl rounded-lg shrink-0">
                 <BarcodeLabel item={viewingItem} className="border-none" />
               </div>
+              {viewingItem.reportDetails && Object.keys(viewingItem.reportDetails).length > 0 && (
+                <section className="w-full space-y-3">
+                  <h3 className="border-l-4 border-[#1e3a8a] pl-3 text-[10px] font-black uppercase tracking-widest text-slate-700">Imported report details</h3>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {Object.entries(viewingItem.reportDetails).filter(([, value]) => value !== null && String(value).trim() !== '').map(([label, value]) => (
+                      <div key={label} className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2">
+                        <dt className="text-[8px] font-black uppercase tracking-wider text-slate-500">{label}</dt>
+                        <dd className="mt-1 break-words text-xs font-bold text-slate-900">{String(value)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest italic text-center leading-relaxed">EXACT PHYSICAL SIZE: 60MM X 11MM.<br/>PRINT STARTS 2MM FROM THE LEFT EDGE.</p>
               <button onClick={() => performDirectPrint([viewingItem])} className="w-full py-5 bg-[#1e3a8a] text-white rounded-2xl font-black uppercase italic shadow-2xl hover:bg-slate-900 transition-all active:scale-95">
                 {isPrinting ? 'Preparing...' : 'SEND TO THERMAL PRINTER'}
