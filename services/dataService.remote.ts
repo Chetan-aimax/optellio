@@ -849,10 +849,25 @@ export async function createOrder(storeId: string, user: User, data: any): Promi
 
 export async function updateOrder(id: string, data: Partial<Order>): Promise<Order | undefined> {
   const payload: any = {};
-  if (data.customerId !== undefined) payload.customerid = data.customerId;
-  if (data.customerName !== undefined) payload.customername = data.customerName;
-  if (data.customerPhone !== undefined) payload.customerphone = data.customerPhone;
-  if (data.customerAge !== undefined) payload.customerage = data.customerAge;
+  if (data.customerId !== undefined) {
+    payload.customerid = data.customerId;
+    payload.customerId = data.customerId;
+  }
+  if (data.customerName !== undefined) {
+    payload.customername = data.customerName;
+    payload.customerName = data.customerName;
+  }
+  if (data.customerPhone !== undefined) {
+    // Keep both legacy DB columns in sync in the same UPDATE. The compatibility
+    // trigger otherwise copies the old camelCase value over a new snake_case
+    // value before the row is saved.
+    payload.customerphone = data.customerPhone;
+    payload.customerPhone = data.customerPhone;
+  }
+  if (data.customerAge !== undefined) {
+    payload.customerage = data.customerAge;
+    payload.customerAge = data.customerAge;
+  }
   if (data.items !== undefined) payload.items = data.items;
   if (data.prescription !== undefined) payload.prescription = data.prescription;
   if (data.billing !== undefined) {
@@ -913,8 +928,14 @@ export async function updateOrder(id: string, data: Partial<Order>): Promise<Ord
       balance: nextBalance,
     };
   }
-  if (data.deliveryDate !== undefined) payload.deliverydate = data.deliveryDate;
-  if (data.deliveryTime !== undefined) payload.deliverytime = data.deliveryTime;
+  if (data.deliveryDate !== undefined) {
+    payload.deliverydate = data.deliveryDate;
+    payload.deliveryDate = data.deliveryDate;
+  }
+  if (data.deliveryTime !== undefined) {
+    payload.deliverytime = data.deliveryTime;
+    payload.deliveryTime = data.deliveryTime;
+  }
   if (data.deliveredAt !== undefined) payload.deliveredat = data.deliveredAt;
   if (data.deliveredDate !== undefined) payload.delivereddate = data.deliveredDate;
   if (data.deliveredTime !== undefined) payload.deliveredtime = data.deliveredTime;
