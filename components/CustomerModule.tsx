@@ -938,12 +938,14 @@ export const CustomerModule: React.FC<CustomerModuleProps> = ({ user, setBackAct
               </button>
             ))}
           </div>
-          <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700 italic">Eye Care Patients: {eyeCareCustomerIds.length}</span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 italic">Selected: {selectedCustomerIds.length}</span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-amber-600 italic">Due (1Y+): {dueCustomerIds.length}</span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-cyan-700 italic">Contact Lens: {contactLensCustomerIds.length}</span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-rose-700 italic">Stock Due: {stockDueCustomerIds.length}</span>
-          {isAnalyzingEyeCare && <span className="text-[10px] font-black uppercase tracking-widest text-indigo-500 italic">Updating Segments...</span>}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-1">
+            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700 italic">Eye Care Patients: {eyeCareCustomerIds.length}</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 italic">Selected: {selectedCustomerIds.length}</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-amber-600 italic">Due (1Y+): {dueCustomerIds.length}</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-cyan-700 italic">Contact Lens: {contactLensCustomerIds.length}</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-rose-700 italic">Stock Due: {stockDueCustomerIds.length}</span>
+            {isAnalyzingEyeCare && <span className="text-[10px] font-black uppercase tracking-widest text-indigo-500 italic">Updating Segments...</span>}
+          </div>
         </div>
       )}
 

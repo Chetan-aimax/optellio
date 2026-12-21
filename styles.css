@@ -1,63 +1,89 @@
 @import "tailwindcss";
 
-/* Long sales histories remain quick to scroll on phones and tablets. Browsers
-   that support this skip layout/paint work for order rows outside the viewport. */
+:root {
+  color-scheme: light;
+  --ember-ink: #29384f;
+  --ember-plum: #41436a;
+  --ember-berry: #984063;
+  --ember-coral: #f64668;
+  --ember-peach: #fe9677;
+  --ember-canvas: #f5f7fa;
+  --ember-line: #dce2eb;
+}
+
+/* Long sales histories remain quick to scroll on phones and tablets. */
 .optillio-order-row {
   content-visibility: auto;
   contain-intrinsic-size: auto 168px;
 }
 
-/* Customer cards can form a large scrollable grid. Supporting browsers defer
-   paint/layout for off-screen cards while retaining the same visual layout. */
+/* Customer cards can form a large scrollable grid. */
 .optillio-customer-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 250px;
 }
 
-/* Keep legacy colored utilities readable in the black and white interface. */
+html, body, #root {
+  background: var(--ember-canvas);
+  color: var(--ember-ink);
+}
+
+/* Keep native select menus readable, including their opened option lists. */
+select, option {
+  color: var(--ember-ink);
+  background-color: #fff;
+}
+
+/* Legacy blue primary controls now use the plum from the Ember palette. */
 [class*="bg-blue-"], [class*="bg-indigo-"],
 [class*="bg-[#1e3a8a]"], [class*="bg-[#003366]"], [class*="bg-[#1456d8]"],
-[class*="bg-[#2E4A8A]"], [class*="bg-[#00254d]"],
-[class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-rose-"],
-[class*="bg-red-"], [class*="bg-amber-"], [class*="bg-orange-"],
-[class*="bg-purple-"], [class*="bg-violet-"] {
-  background-color: #111111 !important;
+[class*="bg-[#2E4A8A]"], [class*="bg-[#00254d]"] {
+  background-color: var(--ember-plum) !important;
 }
 
-[class*="text-blue-"], [class*="text-indigo-"],
+[class*="from-[#003b9b]"], [class*="to-[#003366]"] {
+  --tw-gradient-from: var(--ember-plum) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: var(--ember-plum) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
 [class*="text-[#1e3a8a]"], [class*="text-[#003366]"], [class*="text-[#1456d8]"],
-[class*="text-[#2d5cae]"],
-[class*="text-emerald-"], [class*="text-green-"], [class*="text-rose-"],
-[class*="text-red-"], [class*="text-amber-"], [class*="text-orange-"],
-[class*="text-purple-"], [class*="text-violet-"] {
-  color: #111111 !important;
+[class*="text-[#2d5cae]"], [class*="text-blue-700"], [class*="text-blue-800"],
+[class*="text-blue-900"], [class*="text-indigo-600"], [class*="text-indigo-700"],
+[class*="text-indigo-800"], [class*="text-indigo-900"] {
+  color: var(--ember-plum) !important;
 }
 
-/* Text and icons placed inside converted dark panels retain white contrast. */
-[class*="bg-blue-"] [class*="text-blue-"], [class*="bg-indigo-"] [class*="text-indigo-"],
-[class*="bg-[#1e3a8a]"] [class*="text-blue-"], [class*="bg-[#003366]"] [class*="text-blue-"],
-[class*="bg-[#1456d8]"] [class*="text-blue-"],
-[class*="bg-[#1e3a8a]"][class*="text-blue-"], [class*="bg-[#003366]"][class*="text-blue-"],
-[class*="bg-[#1456d8]"][class*="text-blue-"],
-[class*="bg-blue-"][class*="text-blue-"], [class*="bg-indigo-"][class*="text-indigo-"],
-[class*="bg-emerald-"] [class*="text-"], [class*="bg-green-"] [class*="text-"],
-[class*="bg-rose-"] [class*="text-"], [class*="bg-red-"] [class*="text-"],
-[class*="bg-amber-"] [class*="text-"], [class*="bg-orange-"] [class*="text-"],
-[class*="bg-purple-"] [class*="text-"], [class*="bg-violet-"] [class*="text-"] {
-  color: #ffffff !important;
-}
+/* Soft status controls use coordinated pale fills; solid controls stay vivid. */
+[class*="bg-amber-50"], [class*="bg-amber-100"], [class*="bg-orange-50"], [class*="bg-orange-100"] { background-color: #fff0e8 !important; }
+[class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-red-50"], [class*="bg-red-100"] { background-color: #ffe8ed !important; }
+[class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-green-50"], [class*="bg-green-100"] { background-color: #f5e8ee !important; }
+[class*="bg-cyan-50"], [class*="bg-cyan-100"], [class*="bg-sky-50"], [class*="bg-sky-100"] { background-color: #e8edf5 !important; }
+[class*="bg-purple-50"], [class*="bg-purple-100"], [class*="bg-violet-50"], [class*="bg-violet-100"] { background-color: #ecebf3 !important; }
+[class*="bg-rose-500"], [class*="bg-rose-600"], [class*="bg-red-500"], [class*="bg-red-600"],
+[class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-green-500"], [class*="bg-green-600"] { background-color: var(--ember-coral) !important; }
 
-/* Remove hard-coded blue logo/icon paint as well as utility-class colors. */
-svg [stroke="#1e3a8a"], svg [fill="#1e3a8a"],
-svg [stroke="#003366"], svg [fill="#003366"],
-svg [stroke="#2E4A8A"], svg [fill="#2E4A8A"] { stroke: #111111 !important; fill: #111111 !important; }
-
-/* Legacy gradient stops should render as solid monochrome panels. */
-[class*="from-[#003b9b]"], [class*="to-[#003366]"] { --tw-gradient-from: #111111 var(--tw-gradient-from-position) !important; --tw-gradient-to: #111111 var(--tw-gradient-to-position) !important; }
+[class*="text-amber-"], [class*="text-orange-"] { color: #9a5035 !important; }
+[class*="text-rose-"], [class*="text-red-"] { color: #a92f4c !important; }
+[class*="text-emerald-"], [class*="text-green-"] { color: var(--ember-berry) !important; }
+[class*="text-cyan-"], [class*="text-sky-"] { color: #31516b !important; }
+[class*="text-purple-"], [class*="text-violet-"] { color: var(--ember-plum) !important; }
 
 [class*="border-blue-"], [class*="border-indigo-"],
-[class*="border-[#1e3a8a]"], [class*="border-[#003366]"], [class*="border-[#1456d8]"],
-[class*="ring-blue-"], [class*="ring-indigo-"] { border-color: #d4d4d4 !important; --tw-ring-color: #111111 !important; }
-[class*="shadow-blue-"], [class*="shadow-indigo-"], [class*="shadow-emerald-"], [class*="shadow-rose-"] { --tw-shadow-color: #000000 !important; }
-[class*="hover\\:bg-blue-"]:hover, [class*="hover\\:bg-indigo-"]:hover { background-color: #333333 !important; }
-[class*="hover\\:text-blue-"]:hover, [class*="hover\\:text-indigo-"]:hover { color: #111111 !important; }
+[class*="border-[#1e3a8a]"], [class*="border-[#003366]"], [class*="border-[#1456d8]"] {
+  border-color: #c9c4d6 !important;
+}
+
+[class*="ring-blue-"], [class*="ring-indigo-"] { --tw-ring-color: var(--ember-coral) !important; }
+[class*="shadow-blue-"], [class*="shadow-indigo-"], [class*="shadow-emerald-"], [class*="shadow-rose-"] {
+  --tw-shadow-color: rgb(41 56 79 / 14%) !important;
+}
+[class*="hover\:bg-blue-"]:hover, [class*="hover\:bg-indigo-"]:hover { background-color: var(--ember-berry) !important; }
+[class*="hover\:text-blue-"]:hover, [class*="hover\:text-indigo-"]:hover { color: var(--ember-berry) !important; }
+
+svg [stroke="#1e3a8a"], svg [fill="#1e3a8a"],
+svg [stroke="#003366"], svg [fill="#003366"],
+svg [stroke="#2E4A8A"], svg [fill="#2E4A8A"] {
+  stroke: var(--ember-plum) !important;
+  fill: var(--ember-plum) !important;
+}
