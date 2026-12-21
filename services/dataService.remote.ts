@@ -1340,6 +1340,29 @@ export async function updateCustomer(id: string, data: Partial<Customer>): Promi
 
   const { error } = await supabase.from("customers").update(payload).eq("id", id);
   if (error) return { success: false, message: error.message };
+
+  // Keep the in-memory and persisted customer lookup cache aligned with the
+  // database. Otherwise an order edit can appear to save, then a subsequent
+  // lookup rehydrates the customer's previous phone number.
+  const cachedCustomers = readCache<Customer[]>("customers", "all");
+  if (cachedCustomers) {
+    const next = cachedCustomers.map(customer => customer.id === id
+      ? {
+          ...customer,
+          ...(data.name !== undefined ? { name: data.name } : {}),
+          ...(data.phone !== undefined ? { phone: data.phone } : {}),
+          ...(data.salutation !== undefined ? { salutation: data.salutation } : {}),
+          ...(data.gender !== undefined ? { gender: data.gender } : {}),
+          ...(data.dob !== undefined ? { dob: data.dob } : {}),
+          ...(data.age !== undefined ? { age: data.age } : {}),
+          ...(data.address !== undefined ? { address: data.address } : {}),
+          ...(data.gstin !== undefined ? { gstin: data.gstin } : {}),
+          ...(data.gstName !== undefined ? { gstName: data.gstName } : {}),
+          ...(data.gstRequired !== undefined ? { gstRequired: data.gstRequired } : {})
+        }
+      : customer);
+    writeCache("customers", "all", next);
+  }
   return { success: true };
 }
 

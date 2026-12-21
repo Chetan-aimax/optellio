@@ -15,6 +15,7 @@ import { getOrderNumberDisplay, getOrderNumberLabel } from '../utils/orderLabel'
 import { calculateInclusiveTaxForItems, getTaxRateForCategory } from '../utils/tax';
 import { PHONE_COUNTRY_CODES, formatPhoneDisplay, formatWhatsAppPhone, getPhoneLocalLimit, normalizePhoneDigits } from '../utils/phone';
 import { createPaymentLink } from '../services/paymentLinkService';
+import { UPI_ID, UPI_QR_URL } from '../utils/upi';
 
 interface OrderModuleProps { 
   user: User; 
@@ -926,10 +927,34 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
           deliveryTime: newOrder.deliveryTime
         });
 
-        if (updated) {
-          upsertOrder(updated);
-          closeOrderEditor();
+        if (!updated) {
+          throw new Error('The order could not be updated. Please try again.');
         }
+
+        // An order edit is also a customer edit. Keeping only the order row in
+        // sync makes the next customer lookup restore the old phone/name.
+        if (newOrder.customerId) {
+          const customerUpdate = await dataService.updateCustomer(newOrder.customerId, {
+            name: newOrder.customerName,
+            phone: finalCustomerPhone,
+            age: newOrder.customerAge,
+            salutation: newOrder.customerSalutation,
+            gstin: newOrder.billing?.customerGstin?.trim(),
+            gstName: newOrder.billing?.customerGstName?.trim(),
+            gstRequired: !!newOrder.billing?.customerGstRequired
+          });
+          if (!customerUpdate?.success) {
+            console.warn('[ORDER-UPDATE] Customer update failed:', customerUpdate?.message);
+            alert(`Order updated, but customer details could not be synced${customerUpdate?.message ? `: ${customerUpdate.message}` : '.'}`);
+          } else {
+            setCustomers(prev => prev.map(customer => customer.id === newOrder.customerId
+              ? { ...customer, name: newOrder.customerName, phone: finalCustomerPhone, age: newOrder.customerAge, salutation: newOrder.customerSalutation, gstin: newOrder.billing?.customerGstin?.trim(), gstName: newOrder.billing?.customerGstName?.trim(), gstRequired: !!newOrder.billing?.customerGstRequired }
+              : customer));
+          }
+        }
+
+        upsertOrder(updated);
+        closeOrderEditor();
         return;
       }
 
@@ -2810,10 +2835,10 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
                     </>
                   ) : <p className="rounded-2xl bg-emerald-50 px-4 py-3 text-xs font-black text-emerald-700">This order is fully paid.</p>}
                   <div className="flex flex-col items-center gap-4 rounded-2xl border border-blue-100 bg-white p-4 text-center sm:flex-row sm:text-left">
-                    <img src={import.meta.env.VITE_UPI_QR_URL || "/optillio-upi-qr.svg"} alt="UPI QR code for OPTILLIO" width="144" height="144" className="h-36 w-36 rounded-xl border border-slate-100 bg-white p-1" />
+                    <img src={UPI_QR_URL} alt={`UPI QR code for ${UPI_ID || 'OPTILLIO'}`} width="144" height="144" className="h-36 w-36 rounded-xl border border-slate-100 bg-white p-1" />
                     <div>
                       <p className="text-[10px] font-black uppercase italic tracking-widest text-blue-900">Manual UPI Scanner</p>
-                      <p className="mt-1 text-sm font-black text-slate-900">{import.meta.env.VITE_UPI_ID || 'Configure VITE_UPI_ID'}</p>
+                      <p className="mt-1 text-sm font-black text-slate-900">{UPI_ID || 'Configure VITE_UPI_ID'}</p>
                       <p className="mt-2 text-[10px] font-bold leading-relaxed text-slate-500">Ask the customer to scan and pay the due amount, then use the Payment Ledger above to record the completed transaction.</p>
                     </div>
                   </div>
