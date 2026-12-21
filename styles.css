@@ -4,8 +4,6 @@
   color-scheme: light;
   --ember-ink: #29384f;
   --ember-plum: #41436a;
-  --ember-berry: #984063;
-  --ember-coral: #f64668;
   --ember-peach: #fe9677;
   --ember-canvas: #f5f7fa;
   --ember-line: #dce2eb;
@@ -34,8 +32,9 @@ select, option {
   background-color: #fff;
 }
 
-/* Legacy blue primary controls now use the plum from the Ember palette. */
-[class*="bg-blue-"], [class*="bg-indigo-"],
+/* Legacy blue primary controls use plum; pale utility backgrounds stay pale. */
+[class*="bg-blue-500"], [class*="bg-blue-600"], [class*="bg-blue-700"], [class*="bg-blue-800"], [class*="bg-blue-900"],
+[class*="bg-indigo-500"], [class*="bg-indigo-600"], [class*="bg-indigo-700"], [class*="bg-indigo-800"], [class*="bg-indigo-900"],
 [class*="bg-[#1e3a8a]"], [class*="bg-[#003366]"], [class*="bg-[#1456d8]"],
 [class*="bg-[#2E4A8A]"], [class*="bg-[#00254d]"] {
   background-color: var(--ember-plum) !important;
@@ -54,18 +53,19 @@ select, option {
   color: var(--ember-plum) !important;
 }
 
-/* Soft status controls use coordinated pale fills; solid controls stay vivid. */
+/* Soft status controls stay light and readable; solid controls use calmer hues. */
+[class*="bg-blue-50"], [class*="bg-blue-100"], [class*="bg-indigo-50"], [class*="bg-indigo-100"] { background-color: #f1f2f6 !important; }
 [class*="bg-amber-50"], [class*="bg-amber-100"], [class*="bg-orange-50"], [class*="bg-orange-100"] { background-color: #fff0e8 !important; }
-[class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-red-50"], [class*="bg-red-100"] { background-color: #ffe8ed !important; }
-[class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-green-50"], [class*="bg-green-100"] { background-color: #f5e8ee !important; }
+[class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-red-50"], [class*="bg-red-100"] { background-color: #f6ebe7 !important; }
+[class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-green-50"], [class*="bg-green-100"] { background-color: #edf3ee !important; }
 [class*="bg-cyan-50"], [class*="bg-cyan-100"], [class*="bg-sky-50"], [class*="bg-sky-100"] { background-color: #e8edf5 !important; }
 [class*="bg-purple-50"], [class*="bg-purple-100"], [class*="bg-violet-50"], [class*="bg-violet-100"] { background-color: #ecebf3 !important; }
-[class*="bg-rose-500"], [class*="bg-rose-600"], [class*="bg-red-500"], [class*="bg-red-600"],
-[class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-green-500"], [class*="bg-green-600"] { background-color: var(--ember-coral) !important; }
+[class*="bg-rose-500"], [class*="bg-rose-600"], [class*="bg-red-500"], [class*="bg-red-600"] { background-color: #8a4035 !important; }
+[class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-green-500"], [class*="bg-green-600"] { background-color: #4f6b57 !important; }
 
 [class*="text-amber-"], [class*="text-orange-"] { color: #9a5035 !important; }
-[class*="text-rose-"], [class*="text-red-"] { color: #a92f4c !important; }
-[class*="text-emerald-"], [class*="text-green-"] { color: var(--ember-berry) !important; }
+[class*="text-rose-"], [class*="text-red-"] { color: #853e34 !important; }
+[class*="text-emerald-"], [class*="text-green-"] { color: #3e5e47 !important; }
 [class*="text-cyan-"], [class*="text-sky-"] { color: #31516b !important; }
 [class*="text-purple-"], [class*="text-violet-"] { color: var(--ember-plum) !important; }
 
@@ -74,12 +74,12 @@ select, option {
   border-color: #c9c4d6 !important;
 }
 
-[class*="ring-blue-"], [class*="ring-indigo-"] { --tw-ring-color: var(--ember-coral) !important; }
+[class*="ring-blue-"], [class*="ring-indigo-"] { --tw-ring-color: var(--ember-peach) !important; }
 [class*="shadow-blue-"], [class*="shadow-indigo-"], [class*="shadow-emerald-"], [class*="shadow-rose-"] {
   --tw-shadow-color: rgb(41 56 79 / 14%) !important;
 }
-[class*="hover\:bg-blue-"]:hover, [class*="hover\:bg-indigo-"]:hover { background-color: var(--ember-berry) !important; }
-[class*="hover\:text-blue-"]:hover, [class*="hover\:text-indigo-"]:hover { color: var(--ember-berry) !important; }
+[class*="hover\:bg-blue-"]:hover, [class*="hover\:bg-indigo-"]:hover { background-color: var(--ember-plum) !important; }
+[class*="hover\:text-blue-"]:hover, [class*="hover\:text-indigo-"]:hover { color: var(--ember-plum) !important; }
 
 svg [stroke="#1e3a8a"], svg [fill="#1e3a8a"],
 svg [stroke="#003366"], svg [fill="#003366"],

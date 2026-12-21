@@ -1338,8 +1338,14 @@ export async function updateCustomer(id: string, data: Partial<Customer>): Promi
   if (data.gstName !== undefined) payload.gstname = data.gstName;
   if (data.gstRequired !== undefined) payload.gstrequired = data.gstRequired;
 
-  const { error } = await supabase.from("customers").update(payload).eq("id", id);
+  const { data: updatedCustomer, error } = await supabase
+    .from("customers")
+    .update(payload)
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
   if (error) return { success: false, message: error.message };
+  if (!updatedCustomer) return { success: false, message: "The linked customer record was not found, so its contact details were not changed." };
 
   // Keep the in-memory and persisted customer lookup cache aligned with the
   // database. Otherwise an order edit can appear to save, then a subsequent

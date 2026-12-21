@@ -677,6 +677,8 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
       next[idx] = updated;
       return next;
     });
+    setSelectedOrder(prev => prev?.id === updated.id ? updated : prev);
+    setShowReceipt(prev => prev?.id === updated.id ? updated : prev);
   };
 
   const addItemToOrder = (item: InventoryItem) => {
@@ -905,6 +907,32 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
       const finalCustomerPhone = orderPhoneWithCountryCode();
 
       if (editingOrder) {
+        let customerId = newOrder.customerId || editingOrder.customerId || '';
+        if (customerId && !customers.some(customer => customer.id === customerId)) customerId = '';
+        if (!customerId) {
+          const originalPhone = normalizePhoneDigits(editingOrder.customerPhone || '').slice(-10);
+          const matchingCustomers = customers.filter(customer =>
+            originalPhone.length === 10 && normalizePhoneDigits(customer.phone || '').slice(-10) === originalPhone
+          );
+          const originalName = normalizeLookupName(editingOrder.customerName || '');
+          const matchingCustomer = matchingCustomers.find(customer =>
+            normalizeLookupName(customer.name || '') === originalName
+          ) || (matchingCustomers.length === 1 ? matchingCustomers[0] : undefined);
+          customerId = matchingCustomer?.id || '';
+        }
+        if (!customerId) {
+          const createdCustomer = await dataService.createCustomer({
+            name: newOrder.customerName,
+            phone: finalCustomerPhone,
+            age: newOrder.customerAge,
+            salutation: newOrder.customerSalutation,
+            gstin: newOrder.billing?.customerGstin?.trim(),
+            gstName: newOrder.billing?.customerGstName?.trim(),
+            gstRequired: !!newOrder.billing?.customerGstRequired
+          });
+          customerId = createdCustomer.id;
+          setCustomers(previous => [...previous, createdCustomer]);
+        }
         const billing = calculateBilling(newOrder);
         const basePayments = preserveLongerPaymentLedger(newOrder.billing?.payments, editingOrder.billing?.payments);
         const finalBilling = syncAdvancePayment(
@@ -916,7 +944,7 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
           editingOrder.createdAt
         );
         const updated = await dataService.updateOrder(editingOrder.id, {
-          customerId: newOrder.customerId,
+          customerId,
           customerName: displayName,
           customerPhone: finalCustomerPhone,
           customerAge: newOrder.customerAge,
@@ -933,8 +961,8 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
 
         // An order edit is also a customer edit. Keeping only the order row in
         // sync makes the next customer lookup restore the old phone/name.
-        if (newOrder.customerId) {
-          const customerUpdate = await dataService.updateCustomer(newOrder.customerId, {
+        if (customerId) {
+          const customerUpdate = await dataService.updateCustomer(customerId, {
             name: newOrder.customerName,
             phone: finalCustomerPhone,
             age: newOrder.customerAge,
@@ -947,7 +975,7 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
             console.warn('[ORDER-UPDATE] Customer update failed:', customerUpdate?.message);
             alert(`Order updated, but customer details could not be synced${customerUpdate?.message ? `: ${customerUpdate.message}` : '.'}`);
           } else {
-            setCustomers(prev => prev.map(customer => customer.id === newOrder.customerId
+            setCustomers(prev => prev.map(customer => customer.id === customerId
               ? { ...customer, name: newOrder.customerName, phone: finalCustomerPhone, age: newOrder.customerAge, salutation: newOrder.customerSalutation, gstin: newOrder.billing?.customerGstin?.trim(), gstName: newOrder.billing?.customerGstName?.trim(), gstRequired: !!newOrder.billing?.customerGstRequired }
               : customer));
           }
