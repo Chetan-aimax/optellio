@@ -44,35 +44,31 @@ type WorkspaceContentProps = {
 };
 
 const LensRecommendation: React.FC = () => {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const enterFullscreen = async () => {
-    try {
-      await frameRef.current?.requestFullscreen?.();
-    } catch {
-      window.open('https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740', '_blank', 'noopener,noreferrer');
-    }
-  };
+  const lensAppUrl = 'https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740';
 
   return (
-    <section className="flex h-full min-h-[70dvh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-        <div>
-          <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">Lens Recommendation</h2>
-          <p className="mt-1 text-xs font-medium text-slate-500">Use the lens recommendation app here.</p>
+    <section className="flex min-h-[70dvh] items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <div className="w-full max-w-xl text-center">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#41436a] text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 12s3.2-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.2 5.5-9.5 5.5S2.5 12 2.5 12Z" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
         </div>
-        <div className="flex gap-2">
-          <button type="button" onClick={enterFullscreen} className="rounded-xl bg-[#41436a] px-4 py-2 text-xs font-black uppercase text-white hover:bg-slate-800">Full screen</button>
-          <a href="https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-black uppercase text-slate-700 hover:bg-slate-50">Open in new tab</a>
+        <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#8b8ea9]">OPTILLIO tool</p>
+        <h2 className="mt-2 text-2xl font-black uppercase tracking-tight text-slate-900">Lens Recommendation</h2>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
+          Open the lens recommendation app in its own full browser tab. The AI Studio app does not allow itself to be embedded inside OPTILLIO.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <a href={lensAppUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-[#41436a] px-5 py-3 text-xs font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-[#343653] focus:outline-none focus:ring-2 focus:ring-[#41436a] focus:ring-offset-2">
+            Launch lens app
+          </a>
+          <a href={lensAppUrl} className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-xs font-black uppercase tracking-wide text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+            Open in this tab
+          </a>
         </div>
       </div>
-      <iframe
-        ref={frameRef}
-        title="OPTILLIO Lens Recommendation"
-        src="https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740"
-        allow="fullscreen; clipboard-read; clipboard-write"
-        allowFullScreen
-        className="min-h-[65dvh] w-full flex-1 border-0 bg-white"
-      />
     </section>
   );
 };
