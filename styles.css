@@ -17,6 +17,7 @@
 /* Keep legacy colored utilities readable in the black and white interface. */
 [class*="bg-blue-"], [class*="bg-indigo-"],
 [class*="bg-[#1e3a8a]"], [class*="bg-[#003366]"], [class*="bg-[#1456d8]"],
+[class*="bg-[#2E4A8A]"], [class*="bg-[#00254d]"],
 [class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-rose-"],
 [class*="bg-red-"], [class*="bg-amber-"], [class*="bg-orange-"],
 [class*="bg-purple-"], [class*="bg-violet-"] {
@@ -25,6 +26,7 @@
 
 [class*="text-blue-"], [class*="text-indigo-"],
 [class*="text-[#1e3a8a]"], [class*="text-[#003366]"], [class*="text-[#1456d8]"],
+[class*="text-[#2d5cae]"],
 [class*="text-emerald-"], [class*="text-green-"], [class*="text-rose-"],
 [class*="text-red-"], [class*="text-amber-"], [class*="text-orange-"],
 [class*="text-purple-"], [class*="text-violet-"] {
@@ -35,12 +37,23 @@
 [class*="bg-blue-"] [class*="text-blue-"], [class*="bg-indigo-"] [class*="text-indigo-"],
 [class*="bg-[#1e3a8a]"] [class*="text-blue-"], [class*="bg-[#003366]"] [class*="text-blue-"],
 [class*="bg-[#1456d8]"] [class*="text-blue-"],
+[class*="bg-[#1e3a8a]"][class*="text-blue-"], [class*="bg-[#003366]"][class*="text-blue-"],
+[class*="bg-[#1456d8]"][class*="text-blue-"],
+[class*="bg-blue-"][class*="text-blue-"], [class*="bg-indigo-"][class*="text-indigo-"],
 [class*="bg-emerald-"] [class*="text-"], [class*="bg-green-"] [class*="text-"],
 [class*="bg-rose-"] [class*="text-"], [class*="bg-red-"] [class*="text-"],
 [class*="bg-amber-"] [class*="text-"], [class*="bg-orange-"] [class*="text-"],
 [class*="bg-purple-"] [class*="text-"], [class*="bg-violet-"] [class*="text-"] {
   color: #ffffff !important;
 }
+
+/* Remove hard-coded blue logo/icon paint as well as utility-class colors. */
+svg [stroke="#1e3a8a"], svg [fill="#1e3a8a"],
+svg [stroke="#003366"], svg [fill="#003366"],
+svg [stroke="#2E4A8A"], svg [fill="#2E4A8A"] { stroke: #111111 !important; fill: #111111 !important; }
+
+/* Legacy gradient stops should render as solid monochrome panels. */
+[class*="from-[#003b9b]"], [class*="to-[#003366]"] { --tw-gradient-from: #111111 var(--tw-gradient-from-position) !important; --tw-gradient-to: #111111 var(--tw-gradient-to-position) !important; }
 
 [class*="border-blue-"], [class*="border-indigo-"],
 [class*="border-[#1e3a8a]"], [class*="border-[#003366]"], [class*="border-[#1456d8]"],
