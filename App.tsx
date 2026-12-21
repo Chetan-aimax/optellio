@@ -43,6 +43,40 @@ type WorkspaceContentProps = {
   onOrderFinished: () => void;
 };
 
+const LensRecommendation: React.FC = () => {
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const enterFullscreen = async () => {
+    try {
+      await frameRef.current?.requestFullscreen?.();
+    } catch {
+      window.open('https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740', '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  return (
+    <section className="flex h-full min-h-[70dvh] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+        <div>
+          <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">Lens Recommendation</h2>
+          <p className="mt-1 text-xs font-medium text-slate-500">Use the lens recommendation app here.</p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={enterFullscreen} className="rounded-xl bg-[#41436a] px-4 py-2 text-xs font-black uppercase text-white hover:bg-slate-800">Full screen</button>
+          <a href="https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-black uppercase text-slate-700 hover:bg-slate-50">Open in new tab</a>
+        </div>
+      </div>
+      <iframe
+        ref={frameRef}
+        title="OPTILLIO Lens Recommendation"
+        src="https://ai.studio/apps/736e45c5-f5a1-44f3-aa0c-9fbd8f97c740"
+        allow="fullscreen; clipboard-read; clipboard-write"
+        allowFullScreen
+        className="min-h-[65dvh] w-full flex-1 border-0 bg-white"
+      />
+    </section>
+  );
+};
+
 // Keep the loaded workspace insulated from lightweight app-shell updates such
 // as profile input. This avoids reconciling large lists while a modal is used.
 const WorkspaceContent = React.memo(({
@@ -64,6 +98,7 @@ const WorkspaceContent = React.memo(({
     case 'customers':
       return <CustomerModule user={user} setBackAction={setBackAction} onInitializeOrder={onInitializeOrder} />;
     case 'reminders': return <ReminderModule user={user} setBackAction={setBackAction} />;
+    case 'lens-recommendation': return <LensRecommendation />;
     case 'eye-care':
       return <CustomerModule user={user} setBackAction={setBackAction} mode="eyeCare" onInitializeOrder={onInitializeOrder} />;
     default: return <Dashboard user={user} />;
@@ -390,7 +425,8 @@ const App: React.FC = () => {
     { id: 'transactions', label: 'Transactions', icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN] },
     { id: 'eye-care', label: 'Eye Care', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.STAFF] },
     { id: 'customers', label: 'Customers', icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.STAFF] },
-    { id: 'reminders', label: 'Reminders', icon: 'M9 11h6M9 15h6M7 3h10a2 2 0 012 2v16l-7-4-7 4V5a2 2 0 012-2z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.STAFF] }
+    { id: 'reminders', label: 'Reminders', icon: 'M9 11h6M9 15h6M7 3h10a2 2 0 012 2v16l-7-4-7 4V5a2 2 0 012-2z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.STAFF] },
+    { id: 'lens-recommendation', label: 'Lens Recommendation', icon: 'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zm10-3a3 3 0 100 6 3 3 0 000-6z', roles: [UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.STAFF] }
   ];
 
   const filteredNav = navItems.filter(item => item.roles.includes(currentUser.role));
@@ -464,7 +500,7 @@ const App: React.FC = () => {
         </header>
 
         {/* Dynamic Content */}
-        <div className="flex-1 min-h-0 overflow-visible md:overflow-y-auto no-scrollbar p-4 sm:p-6 lg:p-10 scroll-smooth">
+        <div className={`flex-1 min-h-0 overflow-visible md:overflow-y-auto no-scrollbar scroll-smooth ${activeTab === 'lens-recommendation' ? 'p-2 sm:p-3 lg:p-4' : 'p-4 sm:p-6 lg:p-10'}`}>
           <Suspense fallback={<ScreenLoader />}>
             <WorkspaceContent
               activeTab={activeTab}
