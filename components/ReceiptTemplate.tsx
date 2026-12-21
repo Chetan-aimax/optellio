@@ -178,7 +178,7 @@ export const ReceiptTemplate: React.FC<ReceiptProps> = ({
           gap: mobile ? '8px' : '15px',
           alignItems: 'flex-start',
         }}>
-          {/* Logo circle */}
+          {/* Responsive monochrome OPTILLIO logo */}
           <div
             style={{
               width: mobile ? 38 : 52,
@@ -192,17 +192,7 @@ export const ReceiptTemplate: React.FC<ReceiptProps> = ({
               marginTop: 2,
             }}
           >
-            <svg width={mobile ? 50 : 86} height={mobile ? 24 : 30} viewBox="0 0 120 74" fill="none" aria-label="OPTILLIO logo">
-              <defs>
-                <linearGradient id="optillioG" x1="10" y1="14" x2="108" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#2c66ff" />
-                  <stop offset="1" stopColor="#58d4ff" />
-                </linearGradient>
-              </defs>
-              <circle cx="31" cy="37" r="24" stroke="url(#optillioG)" strokeWidth="10" />
-              <circle cx="88" cy="37" r="24" stroke="url(#optillioG)" strokeWidth="10" />
-              <rect x="47" y="33" width="24" height="8" rx="4" fill="url(#optillioG)" />
-            </svg>
+            <img src="/optillio-logo.svg" alt="OPTILLIO logo" style={{ width: mobile ? 82 : 132, height: mobile ? 30 : 44, objectFit: 'contain' }} />
           </div>
 
           <div>
@@ -220,7 +210,7 @@ export const ReceiptTemplate: React.FC<ReceiptProps> = ({
               V I S I O N &nbsp; A N A L Y S T &nbsp; &amp; &nbsp; C O N T A C T &nbsp; L E N S &nbsp; C L I N I C
             </div>
             <div style={{ fontSize: mobile ? 8.5 : 12, color: '#afc0e8', lineHeight: mobile ? 1.45 : 1.8 }}>
-              No. 1-A/39, 27th Cross, 4th Block, Jayanagar, Bangalore - 560011<br/>
+              5, Swami Vivekananda Road, Mahatma Gandhi Rd, Halasuru, Bengaluru, Karnataka 560008<br/>
               Ph: 080-41477825 | 7975415024 &nbsp;|&nbsp; GSTIN: 29AJZPM6886C1Z9
             </div>
           </div>

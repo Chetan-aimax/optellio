@@ -59,14 +59,8 @@ const SetupScreen: React.FC<SetupScreenProps> = ({ onSetupComplete, onBack }) =>
         </button>
 
         <div className="flex flex-col items-center mb-8">
-          <div className="w-20 h-20 mb-6 drop-shadow-lg transform -rotate-3">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-              <circle cx="50" cy="50" r="50" fill="#1e3a8a"/>
-              <circle cx="34" cy="40" r="11" stroke="white" strokeWidth="5"/>
-              <circle cx="66" cy="40" r="11" stroke="white" strokeWidth="5"/>
-              <path d="M45 40C48 38 52 38 55 40" stroke="white" strokeWidth="5" strokeLinecap="round"/>
-              <text x="50" y="78" textAnchor="middle" fill="white" fontFamily="Inter, sans-serif" fontWeight="900" fontSize="15" fontStyle="italic">OPTILLIO</text>
-            </svg>
+          <div className="w-64 mb-6 drop-shadow-lg">
+            <img src="/optillio-logo.svg" alt="OPTILLIO" className="w-full h-auto" />
           </div>
           <h1 className="text-2xl font-black text-slate-900 italic uppercase tracking-tighter">Initialize OPTILLIO</h1>
           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1 italic">Enterprise Cloud Setup</p>
