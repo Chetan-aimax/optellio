@@ -943,6 +943,23 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
           } as Billing,
           editingOrder.createdAt
         );
+        // Commit the linked contact first. If its update is rejected, keep the
+        // editor open and surface the error instead of closing with split data.
+        const customerUpdate = await dataService.updateCustomer(customerId, {
+          name: newOrder.customerName,
+          phone: finalCustomerPhone,
+          age: newOrder.customerAge,
+          salutation: newOrder.customerSalutation,
+          gstin: newOrder.billing?.customerGstin?.trim(),
+          gstName: newOrder.billing?.customerGstName?.trim(),
+          gstRequired: !!newOrder.billing?.customerGstRequired
+        });
+        if (!customerUpdate?.success) {
+          throw new Error(`Customer contact was not saved${customerUpdate?.message ? `: ${customerUpdate.message}` : '.'}`);
+        }
+        setCustomers(prev => prev.map(customer => customer.id === customerId
+          ? { ...customer, name: newOrder.customerName, phone: finalCustomerPhone, age: newOrder.customerAge, salutation: newOrder.customerSalutation, gstin: newOrder.billing?.customerGstin?.trim(), gstName: newOrder.billing?.customerGstName?.trim(), gstRequired: !!newOrder.billing?.customerGstRequired }
+          : customer));
         const updated = await dataService.updateOrder(editingOrder.id, {
           customerId,
           customerName: displayName,
@@ -955,30 +972,8 @@ export const OrderModule: React.FC<OrderModuleProps> = ({ user, setBackAction, p
           deliveryTime: newOrder.deliveryTime
         });
 
-        if (!updated) {
-          throw new Error('The order could not be updated. Please try again.');
-        }
-
-        // An order edit is also a customer edit. Keeping only the order row in
-        // sync makes the next customer lookup restore the old phone/name.
-        if (customerId) {
-          const customerUpdate = await dataService.updateCustomer(customerId, {
-            name: newOrder.customerName,
-            phone: finalCustomerPhone,
-            age: newOrder.customerAge,
-            salutation: newOrder.customerSalutation,
-            gstin: newOrder.billing?.customerGstin?.trim(),
-            gstName: newOrder.billing?.customerGstName?.trim(),
-            gstRequired: !!newOrder.billing?.customerGstRequired
-          });
-          if (!customerUpdate?.success) {
-            console.warn('[ORDER-UPDATE] Customer update failed:', customerUpdate?.message);
-            alert(`Order updated, but customer details could not be synced${customerUpdate?.message ? `: ${customerUpdate.message}` : '.'}`);
-          } else {
-            setCustomers(prev => prev.map(customer => customer.id === customerId
-              ? { ...customer, name: newOrder.customerName, phone: finalCustomerPhone, age: newOrder.customerAge, salutation: newOrder.customerSalutation, gstin: newOrder.billing?.customerGstin?.trim(), gstName: newOrder.billing?.customerGstName?.trim(), gstRequired: !!newOrder.billing?.customerGstRequired }
-              : customer));
-          }
+        if (!updated || normalizePhoneDigits(updated.customerPhone || '') !== normalizePhoneDigits(finalCustomerPhone)) {
+          throw new Error('The order did not confirm the edited phone number. The editor is still open; please review and save again.');
         }
 
         upsertOrder(updated);

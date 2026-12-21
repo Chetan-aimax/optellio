@@ -1348,10 +1348,13 @@ export async function updateCustomer(id: string, data: Partial<Customer>): Promi
     .from("customers")
     .update(payload)
     .eq("id", id)
-    .select("id")
+    .select("id, phone")
     .maybeSingle();
   if (error) return { success: false, message: error.message };
   if (!updatedCustomer) return { success: false, message: "The linked customer record was not found, so its contact details were not changed." };
+  if (data.phone !== undefined && normalizeDigits(updatedCustomer.phone) !== normalizeDigits(data.phone)) {
+    return { success: false, message: "The saved contact phone did not match the edited number." };
+  }
 
   // Keep the in-memory and persisted customer lookup cache aligned with the
   // database. Otherwise an order edit can appear to save, then a subsequent
